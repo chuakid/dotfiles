@@ -305,6 +305,7 @@ require('lazy').setup({
         nix = { 'nixfmt' },
         json = { 'jq' },
         java = { 'google-java-format' },
+        astro = { 'biome-check' },
       },
     },
   },
