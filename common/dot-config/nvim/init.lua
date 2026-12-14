@@ -777,14 +777,15 @@ require('lazy').setup({
 
 vim.cmd.colorscheme 'catppuccin-mocha'
 
--- Built-in experimental message UI (Neovim 0.11+)
+-- Built-in experimental message UI (Neovim 0.12+)
+-- Neovim 0.13 moved msg.msg.timeout and msg.cmd.height into 'messagesopt'.
+vim.opt.messagesopt:append 'timeout:4000,maxheight:50'
 require('vim._core.ui2').enable {
   enable = true,
   msg = {
     targets = 'cmd',
-    cmd = { height = 0.5 },
     dialog = { height = 0.5 },
-    msg = { height = 0.5, timeout = 4000 },
+    msg = { height = 0.5 },
     pager = { height = 1 },
   },
 }
