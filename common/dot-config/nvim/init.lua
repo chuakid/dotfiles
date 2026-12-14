@@ -100,10 +100,32 @@ vim.diagnostic.config {
 -- ║                        Keymaps                              ║
 -- ╚══════════════════════════════════════════════════════════════╝
 
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+vim.keymap.set('n', '<Esc>', function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace 'nvim.multicursor', 0, -1)
+end, { desc = 'Clear search highlight and multicursors' })
 vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { desc = 'Show error' })
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 vim.keymap.set('n', '<F2>', vim.lsp.buf.rename, { desc = 'Rename symbol' })
+
+-- Neovim 0.13 made Q toggle a multicursor. Restore the old "replay last macro" (from :h news).
+vim.keymap.set('n', 'Q', function()
+  local register = vim.fn.reg_recorded()
+  return register == '' and '' or ('@' .. register)
+end, { expr = true, desc = 'Replay last macro' })
+vim.keymap.set('x', 'Q', function()
+  if vim.fn.mode() == 'V' then
+    return ':normal! @' .. vim.fn.reg_recorded() .. '<CR>'
+  end
+  return 'Q'
+end, { silent = true, expr = true, desc = 'Replay last macro on lines' })
+
+-- Multicursor follow mode on by default: motions (w, fx, *, ...) move every cursor.
+vim.opt.follow = true
+
+-- Ctrl-d: add a multicursor here (1Q, count 1 forces add, not toggle), then go to the next match (*).
+-- Q turns follow mode off, which also keeps * on the primary cursor only. 1q= turns it back on.
+vim.keymap.set('n', '<C-d>', '1Q*1q=', { desc = 'Add cursor, go to next match' })
 
 -- ╔══════════════════════════════════════════════════════════════╗
 -- ║                      Autocommands                           ║
