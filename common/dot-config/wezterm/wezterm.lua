@@ -23,6 +23,7 @@ config.cursor_blink_rate = 1000
 config.hide_tab_bar_if_only_one_tab = true
 
 -- keys
+config.enable_kitty_keyboard = true
 config.leader = { key = "a", mods = "CTRL", timeout_milliseconds = 2000 }
 config.keys = {
 	{
