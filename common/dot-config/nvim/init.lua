@@ -684,18 +684,27 @@ require('lazy').setup({
       { '<leader>ad', '<cmd>ClaudeCodeDiffDeny<cr>', desc = 'Deny diff' },
     },
   },
-  { -- Navigate and resize splits seamlessly (works across tmux panes too)
+  { -- Navigate and resize splits seamlessly across Neovim, herdr, tmux, and WezTerm
     'smart-splits-nvim/smart-splits.nvim',
     -- must not lazy load: the tmux backend marks the pane as running nvim only when it loads
     lazy = false,
     dependencies = {
+      { 'adriankarlen/smart-splits-backend-herdr', main = 'smart-splits-backend-herdr', opts = {} },
       { 'smart-splits-nvim/backend-tmux', main = 'smart-splits-backend-tmux', opts = {} },
       { 'smart-splits-nvim/backend-wezterm', main = 'smart-splits-backend-wezterm', opts = {} },
     },
     config = function()
       local ss = require 'smart-splits'
-      -- tmux first: it is the inner multiplexer when running tmux inside WezTerm
-      ss.setup { mux = { backend = { 'smart-splits-backend-tmux', 'smart-splits-backend-wezterm' } } }
+      -- inner multiplexers first: herdr/tmux take priority over outer WezTerm
+      ss.setup {
+        mux = {
+          backend = {
+            'smart-splits-backend-herdr',
+            'smart-splits-backend-tmux',
+            'smart-splits-backend-wezterm',
+          },
+        },
+      }
       vim.keymap.set('n', '<A-Left>', ss.resize_left)
       vim.keymap.set('n', '<A-Down>', ss.resize_down)
       vim.keymap.set('n', '<A-Up>', ss.resize_up)

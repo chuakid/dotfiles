@@ -90,6 +90,13 @@ Claude Code's [`@path` import syntax](https://docs.claude.com/en/docs/claude-cod
   machines, create it as a plain file or leave it absent.
 - Run `/memory` in a Claude Code session to confirm the import loaded.
 
+### Herdr
+- Install the `smart-splits.nvim` herdr plugin:
+  ```sh
+  herdr plugin install adriankarlen/smart-splits-backend-herdr
+  herdr server reload-config
+  ```
+
 ### Fish
 - Run "fish_update_completions" to update completions from manpages
 - Machine specific goes into `~/.config/fish/config.fish`
