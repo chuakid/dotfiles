@@ -48,7 +48,6 @@
     yazi
 
     # nvim
-    neovim
     tree-sitter
 
     # curl manager
