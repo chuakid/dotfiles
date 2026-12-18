@@ -1,3 +1,8 @@
+# Non-login shells skip .zprofile, so brew's PATH may be missing here.
+if [[ -z $HOMEBREW_PREFIX && -x /opt/homebrew/bin/brew ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+
 # Prompt
 eval "$(oh-my-posh init zsh --config $HOME/.config/omp/theme.yaml)"
 
