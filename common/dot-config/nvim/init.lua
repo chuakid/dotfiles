@@ -619,7 +619,6 @@ require('lazy').setup({
     },
   },
   { 'fei6409/log-highlight.nvim', opts = {} }, -- syntax highlighting for log files
-  { 'sphamba/smear-cursor.nvim', opts = {} }, -- animated cursor trail
 
   -- ── Git ────────────────────────────────────────────────────────
   { -- Inline git blame, hunk staging/reset, and sign column diff markers
