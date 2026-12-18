@@ -684,24 +684,31 @@ require('lazy').setup({
       { '<leader>ad', '<cmd>ClaudeCodeDiffDeny<cr>', desc = 'Deny diff' },
     },
   },
-  { -- Navigate and resize splits seamlessly across Neovim, herdr, tmux, and WezTerm
+  { -- Navigate and resize splits seamlessly across Neovim, herdr, tmux, WezTerm, and Kitty
     'smart-splits-nvim/smart-splits.nvim',
-    -- must not lazy load: the tmux backend marks the pane as running nvim only when it loads
+    -- must not lazy load: the tmux/kitty backends mark the pane as running nvim only when loaded
     lazy = false,
     dependencies = {
       { 'adriankarlen/smart-splits-backend-herdr', main = 'smart-splits-backend-herdr', opts = {} },
       { 'smart-splits-nvim/backend-tmux', main = 'smart-splits-backend-tmux', opts = {} },
       { 'smart-splits-nvim/backend-wezterm', main = 'smart-splits-backend-wezterm', opts = {} },
+      {
+        'smart-splits-nvim/backend-kitty',
+        main = 'smart-splits-backend-kitty',
+        build = './kitten/install_relative_resize.lua',
+        opts = {},
+      },
     },
     config = function()
       local ss = require 'smart-splits'
-      -- inner multiplexers first: herdr/tmux take priority over outer WezTerm
+      -- inner multiplexers first: herdr/tmux take priority over outer WezTerm/Kitty
       ss.setup {
         mux = {
           backend = {
             'smart-splits-backend-herdr',
             'smart-splits-backend-tmux',
             'smart-splits-backend-wezterm',
+            'smart-splits-backend-kitty',
           },
         },
       }

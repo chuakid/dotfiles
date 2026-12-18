@@ -29,3 +29,6 @@ brew 'fish'
 brew 'typst'
 brew 'yq'
 brew 'kubectl'
+
+cask 'font-jetbrains-mono'
+cask 'font-symbols-only-nerd-font'

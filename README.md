@@ -97,6 +97,18 @@ Claude Code's [`@path` import syntax](https://docs.claude.com/en/docs/claude-cod
   herdr server reload-config
   ```
 
+### Kitty
+- `kitty.conf` uses `JetBrains Mono` and maps Nerd Font icon ranges to the non-Mono `Symbols Nerd Font` (so icons expand into trailing spaces instead of shrinking into one cell).
+- Install both fonts on Linux (Arch/CachyOS):
+  ```sh
+  sudo pacman -S ttf-jetbrains-mono ttf-nerd-fonts-symbols
+  ```
+- Install both fonts on macOS (also included in `common/dot-config/homebrew/Brewfile`):
+  ```sh
+  brew install --cask font-jetbrains-mono font-symbols-only-nerd-font
+  ```
+- Verify on Linux with `fc-match "JetBrains Mono"` and `fc-match "Symbols Nerd Font"`. Restart Kitty after installing.
+
 ### Fish
 - Run "fish_update_completions" to update completions from manpages
 - Machine specific goes into `~/.config/fish/config.fish`
